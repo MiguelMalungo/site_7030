@@ -1,707 +1,560 @@
-<!DOCTYPE html>
-<html lang="pt" data-lang="pt">
-
+<!doctype html>
+<html lang="pt">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>70.30 — Acesso à Plataforma</title>
-  <meta name="description" content="Entra ou regista-te na plataforma 70.30 como Mentor ou Aprendiz.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-
-  <style>
-    :root {
-      --green-50: #f0f9f0;
-      --green-100: #d8f0d8;
-      --green-200: #aedcae;
-      --green-300: #7cc67c;
-      --green-400: #52b152;
-      --green-500: #3a9a3a;
-      --green-600: #2e7d2e;
-      --green-700: #235f23;
-      --green-800: #1a471a;
-      --green-900: #0d280d;
-
-      --sand-50: #fdfbf7;
-      --sand-100: #f5efe3;
-      --sand-200: #e8dcc5;
-
-      --slate-50: #f8f9fb;
-      --slate-100: #edf0f4;
-      --slate-200: #dce2e9;
-      --slate-300: #b8c4d0;
-      --slate-400: #8a9bb0;
-      --slate-500: #5e7188;
-      --slate-600: #455568;
-      --slate-700: #334155;
-      --slate-800: #1e293b;
-      --slate-900: #0f172a;
-
-      --white: #ffffff;
-      --gold: #c9a24d;
-
-      --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
-      --font-body: 'Outfit', system-ui, sans-serif;
-
-      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-      --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
-    }
-
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; font-size: 16px; overflow-x: hidden; }
-    body { font-family: var(--font-body); color: var(--slate-800); background: var(--white); line-height: 1.7; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
-    img { max-width: 100%; height: auto; display: block; }
-    a { color: inherit; text-decoration: none; }
-    button { cursor: pointer; border: none; background: none; font-family: inherit; }
-
-    .container { max-width: 1240px; margin: 0 auto; padding: 0 32px; }
-    .section-pad { padding: 100px 0; }
-
-    /* ===== LANG TOGGLE ===== */
-    [data-lang="pt"] [data-en], [data-lang="pt"] [data-sv] { display: none !important; }
-    [data-lang="en"] [data-pt], [data-lang="en"] [data-sv] { display: none !important; }
-    [data-lang="sv"] [data-pt], [data-lang="sv"] [data-en] { display: none !important; }
-
-    /* ===== NAV ===== */
-    .nav {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
-      padding: 0 32px; transition: all 0.5s var(--ease-out-expo);
-    }
-    .nav::before {
-      content: ''; position: absolute; inset: 0;
-      background: rgba(255,255,255,0.90);
-      backdrop-filter: blur(20px) saturate(180%);
-      -webkit-backdrop-filter: blur(20px) saturate(180%);
-      opacity: 0; transition: opacity 0.5s ease;
-      -webkit-mask-image: linear-gradient(to bottom, black 50%, rgba(0,0,0,0.85) 63%, rgba(0,0,0,0.6) 75%, rgba(0,0,0,0.25) 88%, rgba(0,0,0,0.05) 96%, transparent 100%);
-      mask-image: linear-gradient(to bottom, black 50%, rgba(0,0,0,0.85) 63%, rgba(0,0,0,0.6) 75%, rgba(0,0,0,0.25) 88%, rgba(0,0,0,0.05) 96%, transparent 100%);
-    }
-    .nav.scrolled::before { opacity: 1; }
-    .nav-inner {
-      max-width: 1240px; margin: 0 auto;
-      display: flex; align-items: center; gap: 12px;
-      height: 90px; position: relative; z-index: 2;
-    }
-    .nav-logo { display: flex; align-items: center; flex-shrink: 0; margin-right: 8px; }
-    .nav-logo img { height: 44px; width: auto; filter: brightness(0) invert(1); transition: filter 0.3s; }
-    .nav.scrolled .nav-logo img { filter: none; }
-
-    .nav-links {
-      display: flex; align-items: center; gap: 28px;
-      list-style: none; flex: 1;
-    }
-    .nav-links a {
-      font-size: 0.875rem; font-weight: 500; color: white;
-      transition: color 0.3s; letter-spacing: 0.01em; position: relative;
-    }
-    .nav.scrolled .nav-links a { color: var(--green-700); }
-    .nav-links a::after {
-      content: ''; position: absolute; bottom: -4px; left: 0;
-      width: 0; height: 2px; background: rgba(211,238,211,0.8);
-      transition: width 0.3s var(--ease-out-expo);
-    }
-    .nav.scrolled .nav-links a::after { background: var(--green-500); }
-    .nav-links a:hover { color: #D3EED3; }
-    .nav.scrolled .nav-links a:hover { color: var(--green-600); }
-    .nav-links a:hover::after { width: 100%; }
-
-    .nav-lang {
-      display: flex; gap: 2px;
-      background: rgba(255,255,255,0.15); border-radius: 100px;
-      padding: 3px; border: 1px solid rgba(255,255,255,0.2); flex-shrink: 0;
-    }
-    .nav.scrolled .nav-lang { background: var(--slate-50); border-color: var(--slate-100); }
-    .nav-lang button {
-      padding: 4px 12px; font-size: 0.75rem; font-weight: 600;
-      border-radius: 100px; transition: all 0.3s;
-      color: rgba(255,255,255,0.7); letter-spacing: 0.04em;
-    }
-    .nav.scrolled .nav-lang button { color: var(--slate-400); }
-    .nav-lang button.active { background: black; color: white; box-shadow: 0 2px 8px rgba(0,0,0,0.3); }
-
-    .nav-back-btn {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 9px 20px; border-radius: 100px;
-      font-weight: 600; font-size: 0.82rem; color: white;
-      border: 1px solid rgba(255,255,255,0.3);
-      transition: all 0.3s var(--ease-out-expo); flex-shrink: 0;
-    }
-    .nav.scrolled .nav-back-btn { color: var(--slate-600); border-color: var(--slate-200); }
-    .nav-back-btn:hover { background: rgba(255,255,255,0.15); }
-    .nav.scrolled .nav-back-btn:hover { background: var(--slate-50); }
-    .nav-back-btn::after { display: none !important; }
-
-    .nav-mobile-toggle { display: none; padding: 8px; color: white; transition: color 0.3s; }
-    .nav.scrolled .nav-mobile-toggle { color: var(--slate-700); }
-
-    /* ===== HERO ===== */
-    .hero {
-      min-height: 52vh; display: flex; align-items: center;
-      position: relative; overflow: hidden;
-      background: url("assets/images/hero-mentorship.png") no-repeat center 40%/cover;
-      padding-top: 90px;
-    }
-    .hero::after { content: ''; position: absolute; inset: 0; background: rgba(0,0,0,0.52); z-index: 1; }
-    .hero-grain {
-      position: absolute; inset: 0; opacity: 0.3; pointer-events: none;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
-    }
-    .hero-inner {
-      text-align: center; position: relative; z-index: 2;
-      padding: 48px 0; width: 100%;
-    }
-    .hero-overline {
-      display: inline-flex; align-items: center; gap: 10px;
-      font-size: 0.82rem; font-weight: 600; color: #D3EED3;
-      letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 20px;
-      opacity: 0; transform: translateY(20px);
-    }
-    .hero-overline::before { content: ''; width: 32px; height: 2px; background: #D3EED3; }
-    .hero-overline::after { content: ''; width: 32px; height: 2px; background: #D3EED3; }
-    .hero h1 {
-      font-family: var(--font-display);
-      font-size: clamp(2.2rem, 4vw, 3.2rem);
-      line-height: 1.1; font-weight: 700; color: white;
-      margin-bottom: 16px; letter-spacing: -0.025em;
-      opacity: 0; transform: translateY(30px);
-    }
-    .hero h1 em { font-style: italic; color: #D3EED3; }
-    .hero-sub {
-      font-size: 1.05rem; line-height: 1.75; color: rgba(255,255,255,0.85);
-      max-width: 520px; margin: 0 auto; font-weight: 400;
-      opacity: 0; transform: translateY(20px);
-    }
-
-    /* ===== SECTION HEADERS ===== */
-    .section-header { max-width: 640px; margin-bottom: 64px; }
-    .section-header.centered { text-align: center; margin-left: auto; margin-right: auto; }
-    .section-overline {
-      display: inline-flex; align-items: center; gap: 8px;
-      font-size: 0.78rem; font-weight: 700; color: var(--green-600);
-      letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 16px;
-    }
-    .section-overline::before { content: ''; width: 24px; height: 2px; background: var(--green-400); }
-    .section-header h2 {
-      font-family: var(--font-display);
-      font-size: clamp(1.8rem, 3vw, 2.4rem);
-      line-height: 1.15; font-weight: 700; color: var(--slate-900);
-      margin-bottom: 12px; letter-spacing: -0.02em;
-    }
-    .section-header p { font-size: 1.05rem; color: var(--slate-500); line-height: 1.75; }
-
-    /* ===== USER TYPES SECTION ===== */
-    .access-section { background: var(--white); }
-    .user-types-grid {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-bottom: 64px;
-    }
-    .user-type-card {
-      border-radius: 28px; border: 1px solid var(--slate-200);
-      overflow: hidden; position: relative;
-      transition: all 0.5s var(--ease-out-expo); background: var(--white);
-    }
-    .user-type-card.mentee { background: var(--sand-50); }
-    .user-type-card:hover {
-      transform: translateY(-8px);
-      box-shadow: 0 24px 64px rgba(0,0,0,0.08), 0 4px 12px rgba(0,0,0,0.04);
-    }
-    .user-type-card.mentor:hover { border-color: var(--green-300); }
-    .user-type-card.mentee:hover { border-color: #d4aa5a; }
-
-    .user-type-accent { height: 6px; width: 100%; }
-    .mentor-accent { background: linear-gradient(90deg, var(--green-600), var(--green-300)); }
-    .mentee-accent { background: linear-gradient(90deg, var(--gold), #e8c97a); }
-
-    .user-type-body { padding: 44px 48px 52px; }
-    .user-type-icon {
-      width: 72px; height: 72px; border-radius: 20px;
-      display: flex; align-items: center; justify-content: center;
-      margin-bottom: 28px; transition: all 0.4s var(--ease-out-expo);
-    }
-    .mentor-icon { background: var(--green-100); color: var(--green-700); }
-    .user-type-card.mentor:hover .mentor-icon { background: #112E11; color: white; box-shadow: 0 4px 16px rgba(17,46,17,0.3); }
-    .mentee-icon { background: var(--sand-100); color: var(--gold); }
-    .user-type-card.mentee:hover .mentee-icon { background: var(--gold); color: white; box-shadow: 0 4px 16px rgba(201,162,77,0.3); }
-
-    .user-type-card h3 {
-      font-family: var(--font-display); font-size: 1.9rem; font-weight: 700;
-      color: var(--slate-900); letter-spacing: -0.02em; margin-bottom: 14px; line-height: 1.1;
-    }
-    .user-type-card > .user-type-body > p {
-      font-size: 1rem; color: var(--slate-500); line-height: 1.75; margin-bottom: 32px;
-    }
-    .user-type-feats { list-style: none; display: flex; flex-direction: column; gap: 14px; margin-bottom: 44px; }
-    .user-type-feats li { display: flex; gap: 12px; align-items: flex-start; font-size: 0.93rem; color: var(--slate-600); line-height: 1.6; }
-    .user-type-feats li i { flex-shrink: 0; margin-top: 2px; }
-    .user-type-card.mentor .user-type-feats li i { color: var(--green-500); }
-    .user-type-card.mentee .user-type-feats li i { color: var(--gold); }
-
-    .user-type-actions { display: flex; flex-direction: column; gap: 14px; align-items: flex-start; }
-
-    .btn-primary-green {
-      display: inline-flex; align-items: center; gap: 10px;
-      background: var(--green-600); color: white;
-      padding: 16px 32px; border-radius: 100px; font-weight: 700; font-size: 1rem;
-      transition: all 0.4s var(--ease-out-expo); box-shadow: 0 4px 16px rgba(46,125,46,0.2);
-    }
-    .btn-primary-green:hover { background: var(--green-700); transform: translateY(-3px) scale(1.02); box-shadow: 0 8px 28px rgba(46,125,46,0.3); }
-
-    .btn-primary-gold {
-      display: inline-flex; align-items: center; gap: 10px;
-      background: var(--gold); color: var(--slate-900);
-      padding: 16px 32px; border-radius: 100px; font-weight: 700; font-size: 1rem;
-      transition: all 0.4s var(--ease-out-expo); box-shadow: 0 4px 16px rgba(201,162,77,0.25);
-    }
-    .btn-primary-gold:hover { background: #b8913f; transform: translateY(-3px) scale(1.02); box-shadow: 0 8px 28px rgba(201,162,77,0.35); color: white; }
-
-    .btn-ghost-dark {
-      display: inline-flex; align-items: center; gap: 8px;
-      color: var(--slate-400); font-size: 0.9rem; font-weight: 600; transition: all 0.3s; padding: 4px 0;
-    }
-    .btn-ghost-dark:hover { color: var(--green-600); gap: 12px; }
-    .user-type-card.mentee .btn-ghost-dark:hover { color: var(--gold); }
-
-    /* ===== LOGIN FORM ===== */
-    .login-section { background: var(--sand-50); position: relative; overflow: hidden; }
-    .login-section::before {
-      content: ''; position: absolute; top: -20%; left: 0;
-      width: 100%; height: 140%;
-      background: url("assets/images/shake.png") no-repeat center center/cover;
-      opacity: 0.04; pointer-events: none; z-index: 0;
-    }
-    .login-section .container { position: relative; z-index: 1; }
-    .login-wrap { max-width: 480px; margin: 0 auto; }
-    .login-header { text-align: center; margin-bottom: 48px; }
-    .login-header .section-overline { display: flex; justify-content: center; }
-    .login-header h2 {
-      font-family: var(--font-display); font-size: 2.6rem; font-weight: 700;
-      color: var(--slate-900); margin-bottom: 12px; letter-spacing: -0.02em; line-height: 1.15;
-    }
-    .login-header p { font-size: 1rem; color: var(--slate-500); line-height: 1.7; }
-    .login-form {
-      background: var(--white); border-radius: 24px; padding: 48px;
-      border: 1px solid var(--slate-100); box-shadow: 0 4px 24px rgba(0,0,0,0.05);
-    }
-    .form-group { margin-bottom: 24px; }
-    .form-group label { display: block; font-size: 0.88rem; font-weight: 600; color: var(--slate-700); margin-bottom: 8px; letter-spacing: 0.01em; }
-    .form-input {
-      width: 100%; padding: 14px 18px; border: 1.5px solid var(--slate-200);
-      border-radius: 12px; font-size: 1rem; font-family: var(--font-body);
-      color: var(--slate-800); background: var(--white);
-      transition: all 0.3s; outline: none;
-    }
-    .form-input:focus { border-color: var(--green-400); box-shadow: 0 0 0 4px rgba(58,154,58,0.08); }
-    .form-input::placeholder { color: var(--slate-300); }
-    .btn-login {
-      width: 100%; display: flex; align-items: center; justify-content: center; gap: 10px;
-      background: var(--green-600); color: white; padding: 16px 36px;
-      border-radius: 100px; font-weight: 700; font-size: 1rem; font-family: var(--font-body);
-      cursor: pointer; transition: all 0.4s var(--ease-out-expo); margin-top: 8px; border: none;
-    }
-    .btn-login:hover { background: var(--green-700); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(46,125,46,0.25); }
-    .form-footer { text-align: center; margin-top: 20px; }
-    .form-link { font-size: 0.88rem; color: var(--slate-400); font-weight: 500; transition: color 0.2s; }
-    .form-link:hover { color: var(--green-600); }
-    .form-divider {
-      text-align: center; font-size: 0.88rem; color: var(--slate-400);
-      margin: 28px 0 20px; position: relative;
-    }
-    .form-divider::before {
-      content: ''; position: absolute; left: 0; top: 50%;
-      width: 100%; height: 1px; background: var(--slate-100); z-index: 0;
-    }
-    .form-divider span { background: var(--white); padding: 0 16px; position: relative; z-index: 1; }
-    .btn-register {
-      display: block; text-align: center; color: var(--green-600);
-      font-weight: 700; font-size: 0.95rem; transition: color 0.2s; padding: 4px 0;
-    }
-    .btn-register:hover { color: var(--green-800); }
-
-    /* ===== FOOTER ===== */
-    .footer { background: #112E11; color: #D3EED3; padding: 64px 0 32px; }
-    .footer-bottom-simple {
-      display: flex; justify-content: space-between; align-items: center;
-      font-size: 0.82rem; border-top: 1px solid rgba(255,255,255,0.06); padding-top: 24px;
-    }
-    .footer-brand-row { display: flex; align-items: center; gap: 24px; margin-bottom: 32px; flex-wrap: wrap; }
-    .footer-brand-row .nav-logo img { filter: brightness(0) invert(1); height: 44px; }
-    .footer-brand-row p { font-size: 0.9rem; color: rgba(211,238,211,0.8); max-width: 480px; }
-    .footer-links-row { display: flex; gap: 28px; flex-wrap: wrap; margin-bottom: 32px; }
-    .footer-links-row a { font-size: 0.88rem; color: rgba(211,238,211,0.7); transition: color 0.2s; }
-    .footer-links-row a:hover { color: var(--green-300); }
-    .footer-social { display: flex; gap: 10px; }
-    .footer-social a {
-      width: 36px; height: 36px; border-radius: 50%; background: rgba(255,255,255,0.05);
-      display: flex; align-items: center; justify-content: center; color: #D3EED3; transition: all 0.3s;
-    }
-    .footer-social a:hover { background: var(--green-500); color: white; }
-
-    /* ===== RESPONSIVE ===== */
-    @media (max-width: 1024px) {
-      .user-types-grid { grid-template-columns: 1fr; max-width: 600px; margin: 0 auto 64px; }
-    }
-    @media (max-width: 768px) {
-      html { font-size: 15px; }
-      .container { padding: 0 20px; }
-      .section-pad { padding: 72px 0; }
-      .nav-links { display: none; }
-      .nav-mobile-toggle { display: block; }
-      .nav-links.mobile-open {
-        display: flex; flex-direction: column; align-items: flex-end;
-        position: absolute; top: 80px; right: 0; width: 65%;
-        background: rgba(255,255,255,0.95); backdrop-filter: blur(20px);
-        padding: 24px 28px; gap: 16px;
-        box-shadow: 0 16px 48px rgba(0,0,0,0.1); border-radius: 16px; text-align: right;
-      }
-      .nav-links.mobile-open a { color: var(--slate-800) !important; }
-      .nav-links.mobile-open .nav-lang { align-self: flex-end; background: var(--slate-50); border-color: var(--slate-100); }
-      .nav-links.mobile-open .nav-lang button { color: var(--slate-400); }
-      .hero h1 { font-size: 2rem; }
-      .user-type-body { padding: 32px 28px 40px; }
-      .user-type-card h3 { font-size: 1.6rem; }
-      .login-form { padding: 32px 24px; }
-      .login-header h2 { font-size: 2rem; }
-      .footer-links-row { gap: 16px; }
-      .footer-bottom-simple { flex-direction: column; gap: 16px; text-align: center; }
-    }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="a.title">70.30 | Entrar ou criar conta</title>
+  <meta name="description" content="Entra na tua conta 70.30 ou cria uma nova como morador, mentor ou aprendiz." data-i18n-attr="content:a.desc">
+  <meta name="theme-color" content="#F3F1EA">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="70.30">
+  <meta property="og:title" content="70.30 | Entrar ou criar conta">
+  <meta property="og:description" content="Entra na tua conta 70.30 ou cria uma nova como morador, mentor ou aprendiz.">
+  <meta property="og:image" content="assets/img/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/bricolage-200_800-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script>(function(h){h.classList.add('js');try{var l=localStorage.getItem('7030-lang');if(l==='en'||l==='sv'){h.classList.add('i18n-wait');setTimeout(function(){h.classList.remove('i18n-wait')},2000)}}catch(e){}})(document.documentElement)</script>
 </head>
-
 <body>
+  <a class="skip" href="#conteudo" data-i18n="skip">Saltar para o conteúdo</a>
 
-  <!-- NAV -->
-  <nav class="nav" id="nav">
-    <div class="nav-inner">
-      <a href="login.html" class="nav-logo"><img src="assets/images/logo7030.png" alt="70.30"></a>
-      <ul class="nav-links" id="navLinks">
-        <li><a href="login.html#how" data-pt>Como funciona</a><a href="login.html#how" data-en>How it works</a><a href="login.html#how" data-sv>Hur det fungerar</a></li>
-        <li><a href="login.html#services" data-pt>Serviços</a><a href="login.html#services" data-en>Services</a><a href="login.html#services" data-sv>Tjänster</a></li>
-        <li><a href="login.html#reviews" data-pt>Avaliações</a><a href="login.html#reviews" data-en>Reviews</a><a href="login.html#reviews" data-sv>Omdömen</a></li>
-        <li style="margin-left: auto;">
-          <div class="nav-lang">
-            <button onclick="setLang('pt')" id="langPt" class="active">PT</button>
-            <button onclick="setLang('en')" id="langEn">EN</button>
-            <button onclick="setLang('sv')" id="langSv">SV</button>
-          </div>
-        </li>
-        <li>
-          <a href="login.html" class="nav-back-btn">
-            <i data-lucide="arrow-left" width="16" height="16"></i>
-            <span data-pt>Voltar</span>
-            <span data-en>Back</span>
-            <span data-sv>Tillbaka</span>
-          </a>
-        </li>
-      </ul>
-      <button class="nav-mobile-toggle" id="mobileToggle" aria-label="Menu">
-        <i data-lucide="menu" width="24" height="24"></i>
-      </button>
-    </div>
-  </nav>
-
-  <!-- HERO -->
-  <section class="hero" id="hero">
-    <div class="hero-grain"></div>
-    <div class="container hero-inner">
-      <div class="hero-overline" data-pt>Acesso à plataforma</div>
-      <div class="hero-overline" data-en>Platform access</div>
-      <div class="hero-overline" data-sv>Plattformsåtkomst</div>
-
-      <h1 data-pt>O teu acesso à<br><em>comunidade 70.30</em></h1>
-      <h1 data-en>Your access to the<br><em>70.30 community</em></h1>
-      <h1 data-sv>Din åtkomst till<br><em>70.30-gemenskapen</em></h1>
-
-      <p class="hero-sub" data-pt>Escolhe o teu perfil para entrar ou criar a tua conta. Mentor ou Aprendiz — a tua jornada começa aqui.</p>
-      <p class="hero-sub" data-en>Choose your profile to sign in or create your account. Mentor or Apprentice — your journey starts here.</p>
-      <p class="hero-sub" data-sv>Välj din profil för att logga in eller skapa ditt konto. Mentor eller Lärling — din resa börjar här.</p>
-    </div>
-  </section>
-
-  <!-- USER TYPES + LOGIN -->
-  <section class="access-section section-pad" id="access">
-    <div class="container">
-      <div class="section-header centered">
-        <div class="section-overline" data-pt>Escolhe o teu perfil</div>
-        <div class="section-overline" data-en>Choose your profile</div>
-        <div class="section-overline" data-sv>Välj din profil</div>
-        <h2 data-pt>Como queres entrar?</h2>
-        <h2 data-en>How do you want to sign in?</h2>
-        <h2 data-sv>Hur vill du logga in?</h2>
-        <p data-pt>Cria a tua conta ou entra com as tuas credenciais.</p>
-        <p data-en>Create your account or sign in with your credentials.</p>
-        <p data-sv>Skapa ditt konto eller logga in med dina uppgifter.</p>
+  <header class="nav">
+    <div class="wrap nav__in">
+      <a class="logo" href="./" aria-label="70.30, página inicial" data-i18n-attr="aria-label:logo.aria">
+        <span class="logo__word">70.30</span><span class="logo__bar" aria-hidden="true"></span><span class="logo__glyph" aria-hidden="true"></span>
+      </a>
+      <nav class="nav__links" aria-label="Principal" data-i18n-attr="aria-label:nav.aria">
+        <a href="./" data-i18n="nav.councils">Autarquias</a>
+        <a href="login.html" data-i18n="nav.services">Serviços</a>
+        <a href="./#modelo" data-i18n="nav.model">Modelo 70/30</a>
+        <a href="acesso.html" aria-current="page" data-i18n="nav.signin">Entrar</a>
+      </nav>
+      <div class="lang" role="group" aria-label="Idioma" data-i18n-attr="aria-label:lang.aria">
+        <button type="button" data-lang="pt" lang="pt" aria-pressed="true" aria-label="PT, Português">PT</button>
+        <button type="button" data-lang="en" lang="en" aria-pressed="false" aria-label="EN, English">EN</button>
+        <button type="button" data-lang="sv" lang="sv" aria-pressed="false" aria-label="SV, Svenska">SV</button>
       </div>
-
-      <div class="user-types-grid">
-
-        <!-- MENTOR CARD -->
-        <div class="user-type-card mentor gs-reveal" id="mentor">
-          <div class="user-type-accent mentor-accent"></div>
-          <div class="user-type-body">
-            <div class="user-type-icon mentor-icon">
-              <i data-lucide="award" width="32" height="32"></i>
-            </div>
-            <h3 data-pt>Sou Mentor</h3>
-            <h3 data-en>I'm a Mentor</h3>
-            <h3 data-sv>Jag är Mentor</h3>
-            <p data-pt>Tens décadas de experiência numa profissão. Aqui, isso tem valor — e pode mudar vidas na tua comunidade enquanto prestas serviços de qualidade.</p>
-            <p data-en>You have decades of experience in a trade. Here, that has value — and can change lives in your community while delivering quality services.</p>
-            <p data-sv>Du har decenniers erfarenhet av ett yrke. Här har det värde — och kan förändra liv i ditt samhälle medan du levererar kvalitetstjänster.</p>
-            <ul class="user-type-feats">
-              <li>
-                <i data-lucide="check-circle" width="18" height="18"></i>
-                <span data-pt>Partilha os teus conhecimentos com aprendizes motivados</span>
-                <span data-en>Share your expertise with motivated apprentices</span>
-                <span data-sv>Dela dina kunskaper med motiverade lärlingar</span>
-              </li>
-              <li>
-                <i data-lucide="check-circle" width="18" height="18"></i>
-                <span data-pt>Tu decides a tua disponibilidade e os serviços que prestam</span>
-                <span data-en>You decide your availability and the services you offer</span>
-                <span data-sv>Du bestämmer din tillgänglighet och de tjänster du erbjuder</span>
-              </li>
-              <li>
-                <i data-lucide="check-circle" width="18" height="18"></i>
-                <span data-pt>Mantém-te ativo com impacto real na comunidade</span>
-                <span data-en>Stay active with real impact in your community</span>
-                <span data-sv>Förbliv aktiv med verklig påverkan i ditt samhälle</span>
-              </li>
-            </ul>
-            <div class="user-type-actions">
-              <a href="#" class="btn-primary-green">
-                <i data-lucide="user-plus" width="18" height="18"></i>
-                <span data-pt>Criar conta como Mentor</span>
-                <span data-en>Create Mentor account</span>
-                <span data-sv>Skapa Mentorkonto</span>
-              </a>
-              <a href="#login" class="btn-ghost-dark">
-                <span data-pt>Já tenho conta</span>
-                <span data-en>Already have an account</span>
-                <span data-sv>Jag har redan ett konto</span>
-                <i data-lucide="arrow-right" width="16" height="16"></i>
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <!-- APPRENTICE CARD -->
-        <div class="user-type-card mentee gs-reveal" id="apprentice">
-          <div class="user-type-accent mentee-accent"></div>
-          <div class="user-type-body">
-            <div class="user-type-icon mentee-icon">
-              <i data-lucide="sprout" width="32" height="32"></i>
-            </div>
-            <h3 data-pt>Sou Aprendiz</h3>
-            <h3 data-en>I'm an Apprentice</h3>
-            <h3 data-sv>Jag är Lärling</h3>
-            <p data-pt>Queres aprender uma profissão com quem passou a vida a praticá-la. Começa aqui, cresce a cada trabalho e ganha ao mesmo tempo.</p>
-            <p data-en>You want to learn a trade from someone who has spent their life practising it. Start here, grow with each job and earn at the same time.</p>
-            <p data-sv>Du vill lära dig ett yrke av någon som tillbringat sitt liv med att utöva det. Börja här, väx med varje uppdrag och tjäna samtidigt.</p>
-            <ul class="user-type-feats">
-              <li>
-                <i data-lucide="check-circle" width="18" height="18"></i>
-                <span data-pt>Aprende com mentores experientes perto de ti</span>
-                <span data-en>Learn from experienced mentors near you</span>
-                <span data-sv>Lär dig av erfarna mentorer nära dig</span>
-              </li>
-              <li>
-                <i data-lucide="check-circle" width="18" height="18"></i>
-                <span data-pt>Ganha rendimento enquanto aprendes no terreno</span>
-                <span data-en>Earn income while learning hands-on</span>
-                <span data-sv>Tjäna inkomst medan du lär dig praktiskt</span>
-              </li>
-              <li>
-                <i data-lucide="check-circle" width="18" height="18"></i>
-                <span data-pt>Constrói o teu portfólio de competências e o teu futuro</span>
-                <span data-en>Build your skills portfolio and your future</span>
-                <span data-sv>Bygg din kompetensportfolio och din framtid</span>
-              </li>
-            </ul>
-            <div class="user-type-actions">
-              <a href="#" class="btn-primary-gold">
-                <i data-lucide="user-plus" width="18" height="18"></i>
-                <span data-pt>Criar conta como Aprendiz</span>
-                <span data-en>Create Apprentice account</span>
-                <span data-sv>Skapa Lärlingskonto</span>
-              </a>
-              <a href="#login" class="btn-ghost-dark">
-                <span data-pt>Já tenho conta</span>
-                <span data-en>Already have an account</span>
-                <span data-sv>Jag har redan ett konto</span>
-                <i data-lucide="arrow-right" width="16" height="16"></i>
-              </a>
-            </div>
-          </div>
-        </div>
-
-      </div>
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir ou fechar o menu" data-i18n-attr="aria-label:nav.menu"></button>
     </div>
-  </section>
+  </header>
+  <div class="menu" id="menu" hidden>
+    <nav class="menu__links" aria-label="Menu">
+      <a href="./" data-i18n="nav.councils">Autarquias</a>
+      <a href="login.html" data-i18n="nav.services">Serviços</a>
+      <a href="./#modelo" data-i18n="nav.model">Modelo 70/30</a>
+      <a href="acesso.html" data-i18n="nav.signin">Entrar</a>
+    </nav>
+    <div class="lang lang--menu" role="group" aria-label="Idioma" data-i18n-attr="aria-label:lang.aria">
+      <button type="button" data-lang="pt" lang="pt" aria-pressed="true" aria-label="PT, Português">PT</button>
+      <button type="button" data-lang="en" lang="en" aria-pressed="false" aria-label="EN, English">EN</button>
+      <button type="button" data-lang="sv" lang="sv" aria-pressed="false" aria-label="SV, Svenska">SV</button>
+    </div>
+  </div>
 
-  <!-- LOGIN FORM -->
-  <section class="login-section section-pad" id="login">
-    <div class="container">
-      <div class="login-wrap">
-        <div class="login-header">
-          <div class="section-overline" data-pt>Acesso à plataforma</div>
-          <div class="section-overline" data-en>Platform access</div>
-          <div class="section-overline" data-sv>Plattformsåtkomst</div>
-          <h2 data-pt>Bem-vindo de volta</h2>
-          <h2 data-en>Welcome back</h2>
-          <h2 data-sv>Välkommen tillbaka</h2>
-          <p data-pt>Entra na tua conta para gerir os teus serviços e a tua equipa.</p>
-          <p data-en>Sign in to your account to manage your services and your team.</p>
-          <p data-sv>Logga in på ditt konto för att hantera dina tjänster och ditt team.</p>
+  <main id="conteudo" tabindex="-1">
+
+    <!-- sign in -->
+    <section class="hero" id="login">
+      <div class="wrap access">
+        <div class="hero__text access__text">
+          <div class="bar bar--top" data-join aria-hidden="true"></div>
+          <h1 data-i18n="a.h1">Entra ou cria a tua conta.</h1>
+          <p class="lede" data-i18n="a.lede">Moradores, mentores e aprendizes entram todos por aqui.</p>
+          <a class="link" href="#access"><span data-i18n="a.new">Ainda não tenho conta</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
         </div>
-        <form class="login-form" id="loginForm" action="#" method="post">
-          <div class="form-group">
-            <label data-pt>Email</label>
-            <label data-en>Email</label>
-            <label data-sv>E-post</label>
-            <input type="email" class="form-input" autocomplete="email" required placeholder="o.teu@email.com">
+        <form class="form form--card" id="loginForm" novalidate>
+          <h2 data-i18n="a.form.h2">Entrar</h2>
+          <div class="field"><label for="loginEmail"><span data-i18n="f.email">Email</span></label><input type="email" id="loginEmail" name="loginEmail" autocomplete="email" placeholder="nome@exemplo.pt" required></div>
+          <div class="field"><label for="loginPassword"><span data-i18n="f.password">Palavra-passe</span></label><input type="password" id="loginPassword" name="loginPassword" autocomplete="current-password" required></div>
+          <button class="btn btn--block" type="submit" id="btnLogin"><span class="btn__label" data-i18n="f.signin">Entrar na conta</span><span class="btn__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+          <div class="form__foot">
+            <button type="button" class="textbtn" data-forgot data-i18n="f.forgot">Esqueci-me da palavra-passe</button>
           </div>
-          <div class="form-group">
-            <label data-pt>Palavra-passe</label>
-            <label data-en>Password</label>
-            <label data-sv>Lösenord</label>
-            <input type="password" class="form-input" autocomplete="current-password" required placeholder="••••••••">
-          </div>
-          <button type="submit" class="btn-login">
-            <span data-pt>Entrar</span>
-            <span data-en>Sign in</span>
-            <span data-sv>Logga in</span>
-            <i data-lucide="arrow-right" width="18" height="18"></i>
-          </button>
-          <div class="form-footer">
-            <a href="#" class="form-link" data-pt>Esqueci a minha palavra-passe</a>
-            <a href="#" class="form-link" data-en>Forgot my password</a>
-            <a href="#" class="form-link" data-sv>Glömt mitt lösenord</a>
-          </div>
-          <div class="form-divider">
-            <span data-pt>Não tens conta?</span>
-            <span data-en>Don't have an account?</span>
-            <span data-sv>Har du inget konto?</span>
-          </div>
-          <a href="#access" class="btn-register">
-            <span data-pt>Criar conta →</span>
-            <span data-en>Create account →</span>
-            <span data-sv>Skapa konto →</span>
-          </a>
         </form>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- FOOTER (simplified) -->
-  <footer class="footer">
-    <div class="container">
-      <div class="footer-brand-row">
-        <div class="nav-logo"><img src="assets/images/logo7030.png" alt="70.30"></div>
-        <p data-pt>Plataforma de serviços domésticos da tua comunidade.</p>
-        <p data-en>Your community's home services platform.</p>
-        <p data-sv>Din gemenskaps hemtjänstplattform.</p>
-      </div>
-      <div class="footer-links-row">
-        <a href="login.html" data-pt>← Voltar à página principal</a>
-        <a href="login.html" data-en>← Back to main page</a>
-        <a href="login.html" data-sv>← Tillbaka till huvudsidan</a>
-        <a href="index.html" data-pt>Para Autarquias</a>
-        <a href="index.html" data-en>For Councils</a>
-        <a href="index.html" data-sv>För Kommuner</a>
-        <a href="#" data-pt>Privacidade</a>
-        <a href="#" data-en>Privacy</a>
-        <a href="#" data-sv>Integritet</a>
-        <a href="#" data-pt>Termos</a>
-        <a href="#" data-en>Terms</a>
-        <a href="#" data-sv>Villkor</a>
-        <a href="mailto:info@7030.pt">info@7030.pt</a>
-      </div>
-      <div class="footer-bottom-simple">
-        <span>&copy; 2025 70.30. <span data-pt>Todos os direitos reservados.</span><span data-en>All rights reserved.</span><span data-sv>Alla rättigheter förbehållna.</span></span>
-        <div class="footer-social">
-          <a href="#" aria-label="Facebook"><i data-lucide="facebook" width="16" height="16"></i></a>
-          <a href="#" aria-label="Instagram"><i data-lucide="instagram" width="16" height="16"></i></a>
-          <a href="#" aria-label="LinkedIn"><i data-lucide="linkedin" width="16" height="16"></i></a>
+    <!-- create an account: the two sides of every job -->
+    <section class="sec sec--tight sec--tone" id="access">
+      <div class="wrap">
+        <div class="head head--wide">
+          <h2 data-i18n="a.r.h2">Escolhe o teu lado.</h2>
+          <p data-i18n="a.r.p">Cada serviço junta quem ensina a quem aprende. Cada um tem a sua conta.</p>
         </div>
+        <div class="roles" data-join>
+          <article class="role role--70" id="mentor">
+            <div class="role__top">
+              <h3 data-i18n="role.m.t">Sou mentor</h3>
+              <p data-i18n="role.m.d">Tens décadas de ofício. Aqui isso vale: prestas serviços, ensinas e ficas com 70% de cada trabalho.</p>
+              <ul>
+                <li data-i18n="role.m.a">Partilhas o que sabes com aprendizes motivados</li>
+                <li data-i18n="role.m.b">Decides a tua disponibilidade e os serviços que prestas</li>
+                <li data-i18n="role.m.c">Manténs-te ativo, com impacto na tua comunidade</li>
+              </ul>
+            </div>
+            <div class="role__foot">
+              <button class="btn btn--paper" type="button" data-register="mentor" aria-label="Criar conta de mentor" data-i18n-attr="aria-label:role.m.cta"><span class="btn__label" data-i18n="cta.account">Criar conta</span><span class="btn__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+            </div>
+          </article>
+          <article class="role role--30" id="apprentice">
+            <div class="role__top">
+              <h3 data-i18n="role.a.t">Sou aprendiz</h3>
+              <p data-i18n="role.a.d">Aprendes uma profissão com quem a praticou a vida inteira e recebes 30% de cada trabalho.</p>
+              <ul>
+                <li data-i18n="role.a.a">Mentores experientes perto de ti</li>
+                <li data-i18n="role.a.b">Rendimento enquanto aprendes</li>
+                <li data-i18n="role.a.c">Um portfólio com o teu trabalho</li>
+              </ul>
+            </div>
+            <div class="role__foot">
+              <button class="btn btn--block" type="button" data-register="mentee" aria-label="Criar conta de aprendiz" data-i18n-attr="aria-label:role.a.cta"><span class="btn__label" data-i18n="cta.account">Criar conta</span><span class="btn__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+            </div>
+          </article>
+        </div>
+        <div class="note" id="morador">
+          <p data-i18n="a.res.p">És morador e só queres reservar um serviço?</p>
+          <button type="button" class="textbtn" data-register="client" data-i18n="a.res.cta">Criar conta de morador</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- register -->
+  <dialog class="modal" id="registerModal" aria-labelledby="modalTitle">
+    <div class="modal__bar" aria-hidden="true"></div>
+    <div class="modal__body">
+      <div class="modal__head">
+        <h2 id="modalTitle">Criar conta</h2>
+        <button type="button" class="modal__x" id="modalClose" aria-label="Fechar" data-i18n-attr="aria-label:f.close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+        <p id="modalDesc"></p>
+      </div>
+      <form class="form" id="registerForm" novalidate>
+        <input type="hidden" id="registerRole" value="">
+        <div class="form__row">
+          <div class="field"><label for="regFirstName"><span data-i18n="f.first">Nome</span></label><input type="text" id="regFirstName" name="regFirstName" autocomplete="given-name" aria-describedby="errFirstName" required><p class="field__err" id="errFirstName" role="alert"></p></div>
+          <div class="field"><label for="regLastName"><span data-i18n="f.last">Apelido</span></label><input type="text" id="regLastName" name="regLastName" autocomplete="family-name" aria-describedby="errLastName" required><p class="field__err" id="errLastName" role="alert"></p></div>
+        </div>
+        <div class="field"><label for="regEmail"><span data-i18n="f.email">Email</span></label><input type="email" id="regEmail" name="regEmail" autocomplete="email" aria-describedby="errEmail" placeholder="nome@exemplo.pt" required><p class="field__err" id="errEmail" role="alert"></p></div>
+        <div class="field"><label for="regPhone"><span data-i18n="f.phone">Telefone</span> <small data-i18n="f.optional">(opcional)</small></label><input type="tel" id="regPhone" name="regPhone" autocomplete="tel"></div>
+        <div class="form__row">
+          <div class="field"><label for="regPassword"><span data-i18n="f.password">Palavra-passe</span></label><input type="password" id="regPassword" name="regPassword" autocomplete="new-password" aria-describedby="errPassword" minlength="6" required><p class="field__err" id="errPassword" role="alert"></p></div>
+          <div class="field"><label for="regPasswordConfirm"><span data-i18n="f.confirm">Confirmar palavra-passe</span></label><input type="password" id="regPasswordConfirm" name="regPasswordConfirm" autocomplete="new-password" aria-describedby="errPasswordConfirm" required><p class="field__err" id="errPasswordConfirm" role="alert"></p></div>
+        </div>
+        <p class="form__hint" data-i18n="f.pwhint">A palavra-passe precisa de pelo menos 6 caracteres.</p>
+        <button class="btn btn--block" type="submit" id="btnRegisterSubmit"><span class="btn__label" id="btnRegisterText">Criar conta</span><span class="btn__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+        <div class="form__foot">
+          <span><span data-i18n="f.have">Já tens conta?</span> <button type="button" class="textbtn" id="modalToLogin" data-i18n="f.tologin">Entrar</button></span>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- reset password -->
+  <dialog class="modal" id="forgotModal" aria-labelledby="forgotTitle">
+    <div class="modal__bar" aria-hidden="true"></div>
+    <div class="modal__body">
+      <div class="modal__head">
+        <h2 id="forgotTitle" data-i18n="fg.title">Recuperar palavra-passe</h2>
+        <button type="button" class="modal__x" id="forgotClose" aria-label="Fechar" data-i18n-attr="aria-label:f.close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+        <p data-i18n="fg.desc">Escreve o teu email e enviamos-te um link para definires uma nova palavra-passe.</p>
+      </div>
+      <form class="form" id="forgotForm" novalidate>
+        <div class="field"><label for="forgotEmail"><span data-i18n="f.email">Email</span></label><input type="email" id="forgotEmail" name="forgotEmail" autocomplete="email" aria-describedby="errForgotEmail" placeholder="nome@exemplo.pt" required><p class="field__err" id="errForgotEmail" role="alert"></p></div>
+        <button class="btn btn--block" type="submit" id="btnForgotSubmit"><span class="btn__label" data-i18n="fg.send">Enviar link</span><span class="btn__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+        <div class="form__foot">
+          <button type="button" class="textbtn" id="forgotToLogin" data-i18n="fg.back">Voltar ao início de sessão</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <div class="toasts" id="toastContainer" role="status" aria-live="polite"></div>
+
+  <footer class="foot">
+    <div class="wrap">
+      <div class="foot__sign">
+        <div class="foot__info">
+          <p data-i18n="foot.line">Uma plataforma que junta quem sabe um ofício a quem o quer aprender, freguesia a freguesia.</p>
+          <a class="link" href="mailto:info@7030.pt">info@7030.pt</a>
+        </div>
+        <div class="foot__mark" data-join aria-hidden="true"><span>70.</span><span>30</span></div>
+      </div>
+      <div class="bar foot__bar" data-join aria-hidden="true"></div>
+      <div class="foot__base">
+        <nav class="foot__nav" aria-label="Rodapé" data-i18n-attr="aria-label:foot.aria">
+          <a href="./" data-i18n="foot.councils">Para autarquias</a>
+          <a href="login.html" data-i18n="foot.services">Serviços em casa</a>
+          <a href="acesso.html#mentor" data-i18n="foot.mentor">Ser mentor</a>
+          <a href="acesso.html#apprentice" data-i18n="foot.apprentice">Ser aprendiz</a>
+          <a href="acesso.html" data-i18n="foot.signin">Entrar na conta</a>
+        </nav>
+        <p class="foot__legal"><span>© 2026 70.30</span></p>
       </div>
     </div>
   </footer>
 
+  <script src="assets/js/i18n.js" defer></script>
+  <script src="assets/js/site.js" defer></script>
   <script>
-    lucide.createIcons();
+    document.addEventListener('DOMContentLoaded', function () {
+      /* ============================================================
+         SUPABASE CONFIG
+         ============================================================
+         Replace these with your own Supabase project credentials.
+         1. Go to https://supabase.com and create a project
+         2. Go to Project Settings, then API
+         3. Copy the "Project URL" and the "anon/public" key below
+         ============================================================ */
+      const SUPABASE_URL = 'https://YOUR_PROJECT_ID.supabase.co';
+      const SUPABASE_ANON_KEY = 'YOUR_ANON_KEY_HERE';
 
-    // Language
-    function setLang(lang) {
-      document.documentElement.setAttribute('data-lang', lang);
-      document.documentElement.setAttribute('lang', lang);
-      document.getElementById('langPt').classList.toggle('active', lang === 'pt');
-      document.getElementById('langEn').classList.toggle('active', lang === 'en');
-      document.getElementById('langSv').classList.toggle('active', lang === 'sv');
-      localStorage.setItem('7030-lang', lang);
-    }
-    const saved = localStorage.getItem('7030-lang');
-    if (saved) setLang(saved);
-
-    // Nav scroll
-    const nav = document.getElementById('nav');
-    window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 40));
-
-    // Mobile menu
-    document.getElementById('mobileToggle').addEventListener('click', () => {
-      document.getElementById('navLinks').classList.toggle('mobile-open');
-    });
-    document.querySelectorAll('.nav-links a').forEach(a => {
-      a.addEventListener('click', () => document.getElementById('navLinks').classList.remove('mobile-open'));
-    });
-
-    // Smooth scroll
-    document.querySelectorAll('a[href^="#"]').forEach(a => {
-      a.addEventListener('click', function(e) {
-        e.preventDefault();
-        const t = document.querySelector(this.getAttribute('href'));
-        if (t) window.scrollTo({ top: t.getBoundingClientRect().top + window.scrollY - 90, behavior: 'smooth' });
+      /* The Supabase library is fetched only once the two values above are filled in,
+         so a page that is not wired up yet asks nothing of a third party. */
+      let sbClient = null;
+      const supabaseReady = SUPABASE_URL !== 'https://YOUR_PROJECT_ID.supabase.co' && SUPABASE_ANON_KEY !== 'YOUR_ANON_KEY_HERE';
+      const sbLoaded = !supabaseReady ? Promise.resolve() : new Promise((done) => {
+        const lib = document.createElement('script');
+        lib.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
+        lib.onload = () => {
+          if (window.supabase) sbClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+          done();
+        };
+        lib.onerror = done;
+        document.head.appendChild(lib);
       });
-    });
 
-    // Login form (UI only)
-    document.getElementById('loginForm').addEventListener('submit', function(e) {
-      e.preventDefault();
-    });
+      /* ── helpers ─────────────────────────────────────────────── */
+      function getLang() {
+        return document.documentElement.getAttribute('data-lang') || 'pt';
+      }
+      function t(obj) {
+        return obj[getLang()] || obj['pt'];
+      }
+      const $ = (id) => document.getElementById(id);
 
-    // Auto-scroll to role if URL has ?role=
-    const params = new URLSearchParams(window.location.search);
-    const role = params.get('role');
-    if (role) {
-      window.addEventListener('load', () => {
-        const target = document.getElementById(role);
-        if (target) {
-          setTimeout(() => window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - 100, behavior: 'smooth' }), 300);
+      // Toast notifications. They sit inside the open dialog, if there is one, so the backdrop never covers them.
+      function showToast(message, type = 'info', duration = 4500) {
+        const container = $('toastContainer');
+        const host = document.querySelector('dialog[open]') || document.body;
+        if (container.parentElement !== host) host.appendChild(container);
+        const toast = document.createElement('div');
+        toast.className = 'toast toast--' + type;
+        toast.textContent = message;
+        container.appendChild(toast);
+        setTimeout(() => {
+          toast.classList.add('is-out');
+          setTimeout(() => toast.remove(), 300);
+        }, duration);
+      }
+      // What a visitor reads while sign-in is not wired up. The note for whoever maintains the page goes to the console.
+      const notConfigured = {
+        pt: 'As contas ainda não estão ativas neste site. Para já, escreve para info@7030.pt.',
+        en: 'Accounts are not active on this site yet. For now, write to info@7030.pt.',
+        sv: 'Kontona är inte aktiva på den här webbplatsen ännu. Skriv till info@7030.pt tills vidare.'
+      };
+      function sayNotConfigured() {
+        console.info('70.30: sign-in is not wired up. Fill in SUPABASE_URL and SUPABASE_ANON_KEY in acesso.html.');
+        showToast(t(notConfigured), 'info', 7000);
+      }
+
+      /* ── registration dialog ─────────────────────────────────── */
+      const registerModal = $('registerModal');
+      const forgotModal = $('forgotModal');
+      const modalContent = {
+        mentor: {
+          title: { pt: 'Criar conta de mentor', en: 'Create a mentor account', sv: 'Skapa mentorkonto' },
+          desc: { pt: 'Partilha a tua experiência e forma a próxima geração de profissionais.', en: 'Share your experience and train the next generation of professionals.', sv: 'Dela din erfarenhet och utbilda nästa generation yrkesfolk.' }
+        },
+        mentee: {
+          title: { pt: 'Criar conta de aprendiz', en: 'Create an apprentice account', sv: 'Skapa lärlingskonto' },
+          desc: { pt: 'Aprende uma profissão com quem tem décadas de experiência.', en: 'Learn a trade from someone with decades of experience.', sv: 'Lär dig ett yrke av någon med årtionden av erfarenhet.' }
+        },
+        client: {
+          title: { pt: 'Criar conta de morador', en: 'Create a resident account', sv: 'Skapa konto som boende' },
+          desc: { pt: 'Reserva serviços em casa, com preço fixo.', en: 'Book jobs at home, at a fixed price.', sv: 'Boka tjänster i hemmet, till fast pris.' }
+        }
+      };
+      let currentRole = null;
+      function paintRole() {
+        const cfg = modalContent[currentRole];
+        if (!cfg) return;
+        $('modalTitle').textContent = t(cfg.title);
+        $('modalDesc').textContent = t(cfg.desc);
+        $('btnRegisterText').textContent = t(cfg.title);
+      }
+      function openRegisterModal(role) {
+        if (!modalContent[role]) return;
+        currentRole = role;
+        $('registerRole').value = role;
+        paintRole();
+        $('registerForm').reset();
+        $('registerRole').value = role;
+        clearFieldErrors(registerModal);
+        if (forgotModal.open) forgotModal.close();
+        if (!registerModal.open) registerModal.showModal();
+        $('regFirstName').focus();
+      }
+      function closeRegisterModal() {
+        if (registerModal.open) registerModal.close();
+      }
+      window.openRegisterModal = openRegisterModal;
+      document.querySelectorAll('[data-register]').forEach((b) => b.addEventListener('click', () => openRegisterModal(b.dataset.register)));
+      $('modalClose').addEventListener('click', closeRegisterModal);
+      registerModal.addEventListener('click', function (e) { if (e.target === this) closeRegisterModal(); });
+      document.addEventListener('langchange', paintRole);
+
+      function goToLogin() {
+        closeRegisterModal();
+        closeForgotModal();
+        $('login').scrollIntoView({ block: 'start' });
+        $('loginEmail').focus({ preventScroll: true });
+      }
+      $('modalToLogin').addEventListener('click', goToLogin);
+
+      /* ── forgot password dialog ──────────────────────────────── */
+      function openForgotModal(e) {
+        if (e) e.preventDefault();
+        $('forgotForm').reset();
+        clearFieldErrors(forgotModal);
+        if (!forgotModal.open) forgotModal.showModal();
+        $('forgotEmail').focus();
+      }
+      function closeForgotModal() {
+        if (forgotModal.open) forgotModal.close();
+      }
+      window.openForgotModal = openForgotModal;
+      document.querySelectorAll('[data-forgot]').forEach((b) => b.addEventListener('click', openForgotModal));
+      $('forgotClose').addEventListener('click', closeForgotModal);
+      forgotModal.addEventListener('click', function (e) { if (e.target === this) closeForgotModal(); });
+      $('forgotToLogin').addEventListener('click', goToLogin);
+
+      /* ── form validation helpers ─────────────────────────────── */
+      function showFieldError(id, msg) {
+        const el = $(id);
+        const box = el.closest('.field');
+        el.textContent = msg;
+        box.classList.add('has-error');
+        const input = box.querySelector('input');
+        input.setAttribute('aria-invalid', 'true');
+        return input;
+      }
+      function clearFieldErrors(scope) {
+        scope.querySelectorAll('.field__err').forEach((e) => { e.textContent = ''; });
+        scope.querySelectorAll('.field').forEach((e) => e.classList.remove('has-error'));
+        scope.querySelectorAll('input[aria-invalid]').forEach((e) => e.removeAttribute('aria-invalid'));
+      }
+      function validateEmail(email) {
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      }
+
+      /* ── registration submit ─────────────────────────────────── */
+      $('registerForm').addEventListener('submit', async function (e) {
+        e.preventDefault();
+        clearFieldErrors(this);
+
+        const firstName = $('regFirstName').value.trim();
+        const lastName = $('regLastName').value.trim();
+        const email = $('regEmail').value.trim();
+        const phone = $('regPhone').value.trim();
+        const password = $('regPassword').value;
+        const passwordConfirm = $('regPasswordConfirm').value;
+        const role = $('registerRole').value;
+
+        const errMsg = {
+          required: { pt: 'Este campo é obrigatório', en: 'This field is required', sv: 'Detta fält är obligatoriskt' },
+          emailInvalid: { pt: 'Email inválido', en: 'Invalid email', sv: 'Ogiltig e-post' },
+          passwordShort: { pt: 'Mínimo 6 caracteres', en: 'Minimum 6 characters', sv: 'Minst 6 tecken' },
+          passwordMismatch: { pt: 'As palavras-passe não coincidem', en: 'Passwords do not match', sv: 'Lösenorden matchar inte' }
+        };
+        const bad = [];
+        if (!firstName) bad.push(showFieldError('errFirstName', t(errMsg.required)));
+        if (!lastName) bad.push(showFieldError('errLastName', t(errMsg.required)));
+        if (!email) bad.push(showFieldError('errEmail', t(errMsg.required)));
+        else if (!validateEmail(email)) bad.push(showFieldError('errEmail', t(errMsg.emailInvalid)));
+        if (!password) bad.push(showFieldError('errPassword', t(errMsg.required)));
+        else if (password.length < 6) bad.push(showFieldError('errPassword', t(errMsg.passwordShort)));
+        if (password !== passwordConfirm) bad.push(showFieldError('errPasswordConfirm', t(errMsg.passwordMismatch)));
+        if (bad.length) { bad[0].focus(); return; }
+
+        const btn = $('btnRegisterSubmit');
+        btn.classList.add('loading');
+        btn.disabled = true;
+
+        await sbLoaded;
+        if (!supabaseReady || !sbClient) {
+          sayNotConfigured();
+          btn.classList.remove('loading');
+          btn.disabled = false;
+          return;
+        }
+
+        try {
+          const { data, error } = await sbClient.auth.signUp({
+            email: email,
+            password: password,
+            options: {
+              data: {
+                first_name: firstName,
+                last_name: lastName,
+                phone: phone,
+                role: role
+              }
+            }
+          });
+          if (error) throw error;
+
+          closeRegisterModal();
+          showToast(t({
+            pt: 'Conta criada! Verifica o teu email para confirmar o registo.',
+            en: 'Account created! Check your email to confirm your registration.',
+            sv: 'Konto skapat! Kontrollera din e-post för att bekräfta registreringen.'
+          }), 'success', 6000);
+        } catch (err) {
+          const msg = err.message || 'Unknown error';
+          if (msg.includes('already registered') || msg.includes('already been registered')) {
+            showToast(t({
+              pt: 'Este email já está registado. Tenta entrar.',
+              en: 'This email is already registered. Try signing in.',
+              sv: 'Denna e-post är redan registrerad. Försök logga in.'
+            }), 'error');
+          } else {
+            showToast(t({ pt: 'Erro: ', en: 'Error: ', sv: 'Fel: ' }) + msg, 'error');
+          }
+        } finally {
+          btn.classList.remove('loading');
+          btn.disabled = false;
         }
       });
-    }
 
-    // GSAP
-    gsap.registerPlugin(ScrollTrigger);
+      /* ── login form ──────────────────────────────────────────── */
+      $('loginForm').addEventListener('submit', async function (e) {
+        e.preventDefault();
+        const email = $('loginEmail').value.trim();
+        const password = $('loginPassword').value;
+        const btn = $('btnLogin');
 
-    // Hero entrance
-    gsap.timeline({ defaults: { ease: 'expo.out', duration: 1.1 } })
-      .to('.hero-overline', { opacity: 1, y: 0, duration: 0.8 }, 0.2)
-      .to('.hero h1', { opacity: 1, y: 0 }, 0.4)
-      .to('.hero-sub', { opacity: 1, y: 0 }, 0.6);
+        if (!email || !password) {
+          showToast(t({
+            pt: 'Preenche o email e a palavra-passe.',
+            en: 'Fill in your email and password.',
+            sv: 'Fyll i din e-post och ditt lösenord.'
+          }), 'error');
+          (email ? $('loginPassword') : $('loginEmail')).focus();
+          return;
+        }
 
-    // Scroll reveals
-    gsap.utils.toArray('.gs-reveal').forEach((el, i) => {
-      const siblings = Array.from(el.parentElement.querySelectorAll(':scope > .gs-reveal'));
-      const idx = siblings.indexOf(el);
-      gsap.from(el, {
-        scrollTrigger: { trigger: el, start: 'top 88%', toggleActions: 'play none none none' },
-        opacity: 0, y: 50, duration: 1, delay: idx * 0.15, ease: 'expo.out',
+        btn.disabled = true;
+
+        await sbLoaded;
+        if (!supabaseReady || !sbClient) {
+          sayNotConfigured();
+          btn.disabled = false;
+          return;
+        }
+
+        try {
+          const { data, error } = await sbClient.auth.signInWithPassword({
+            email: email,
+            password: password
+          });
+          if (error) throw error;
+
+          showToast(t({
+            pt: 'Login efetuado com sucesso! A redirecionar...',
+            en: 'Login successful! Redirecting...',
+            sv: 'Inloggning lyckades! Omdirigerar...'
+          }), 'success');
+          // Redirect after login: change this to your dashboard URL
+          setTimeout(() => { window.location.href = 'login.html'; }, 1500);
+        } catch (err) {
+          const msg = err.message || '';
+          if (msg.includes('Invalid login credentials')) {
+            showToast(t({
+              pt: 'Email ou palavra-passe incorretos.',
+              en: 'Incorrect email or password.',
+              sv: 'Felaktig e-post eller lösenord.'
+            }), 'error');
+          } else if (msg.includes('Email not confirmed')) {
+            showToast(t({
+              pt: 'Confirma o teu email antes de entrar.',
+              en: 'Please confirm your email before signing in.',
+              sv: 'Bekräfta din e-post innan du loggar in.'
+            }), 'error');
+          } else {
+            showToast(t({ pt: 'Erro: ', en: 'Error: ', sv: 'Fel: ' }) + msg, 'error');
+          }
+        } finally {
+          btn.disabled = false;
+        }
       });
+
+      /* ── forgot password submit ──────────────────────────────── */
+      $('forgotForm').addEventListener('submit', async function (e) {
+        e.preventDefault();
+        clearFieldErrors(this);
+        const email = $('forgotEmail').value.trim();
+        const btn = $('btnForgotSubmit');
+
+        if (!email || !validateEmail(email)) {
+          showFieldError('errForgotEmail', t({
+            pt: 'Insere um email válido', en: 'Enter a valid email', sv: 'Ange en giltig e-post'
+          })).focus();
+          return;
+        }
+
+        btn.classList.add('loading');
+        btn.disabled = true;
+
+        await sbLoaded;
+        if (!supabaseReady || !sbClient) {
+          sayNotConfigured();
+          btn.classList.remove('loading');
+          btn.disabled = false;
+          return;
+        }
+
+        try {
+          const { error } = await sbClient.auth.resetPasswordForEmail(email, {
+            redirectTo: new URL('acesso.html', document.baseURI).href
+          });
+          if (error) throw error;
+
+          closeForgotModal();
+          showToast(t({
+            pt: 'Email enviado! Verifica a tua caixa de entrada.',
+            en: 'Email sent! Check your inbox.',
+            sv: 'E-post skickat! Kontrollera din inkorg.'
+          }), 'success', 6000);
+        } catch (err) {
+          showToast(t({ pt: 'Erro: ', en: 'Error: ', sv: 'Fel: ' }) + (err.message || ''), 'error');
+        } finally {
+          btn.classList.remove('loading');
+          btn.disabled = false;
+        }
+      });
+
+      /* ── arriving with a deep link ───────────────────────────────
+         acesso.html#register-client (or -mentor, -mentee) opens that sign-up dialog.
+         The older forms still work: ?register=client and ?role=mentor. */
+      const params = new URLSearchParams(window.location.search);
+      const role = params.get('role');
+      if (role === 'mentor' || role === 'apprentice') {
+        window.addEventListener('load', () => {
+          const target = $(role);
+          if (target) setTimeout(() => target.scrollIntoView({ block: 'start' }), 300);
+        });
+      }
+      const ROLES = ['mentor', 'mentee', 'client'];
+      const wanted = () => {
+        const m = /^#register-([a-z]+)$/.exec(window.location.hash);
+        return m && ROLES.includes(m[1]) ? m[1] : null;
+      };
+      const first = wanted() || (ROLES.includes(params.get('register')) ? params.get('register') : null);
+      if (first) window.addEventListener('load', () => setTimeout(() => openRegisterModal(first), 400));
+      window.addEventListener('hashchange', () => { const r = wanted(); if (r) openRegisterModal(r); });
     });
   </script>
-
 </body>
 </html>
