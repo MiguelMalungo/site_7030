@@ -6,8 +6,10 @@ step with the code.
 ## Brief
 
 - **Subject:** 70.30, a platform a council switches on so retired tradespeople (mentors) and young
-  apprentices do home services together for residents. The payment for each service is split
-  70% / 30%.
+  apprentices do home services together for residents. Each service has a market price. The resident
+  pays 70% of it, which goes to the mentor; the council pays the other 30%, which is the apprentice's pay.
+  The platform takes nothing per job. Catalogue prices are market prices; the site shows what the resident
+  pays (`split()` in site.js) with the market price under it.
 - **Audiences:** councils and parishes (`index.html`), residents who need a repair (`login.html`),
   mentors and apprentices who want to join (`acesso.html`).
 - **Job:** councils book a demonstration; residents pick a service; mentors and apprentices sign up.

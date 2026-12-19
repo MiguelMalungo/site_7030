@@ -204,7 +204,7 @@
       const c = cat(b.dataset.tool);
       if (!c) return;
       b.querySelector('.area__name').textContent = c.n[li()];
-      b.querySelector('.area__from').textContent = T('from') + ' ' + money(from(c));
+      b.querySelector('.area__from').textContent = T('from') + ' ' + money(split(from(c))[0]);   // what the resident pays
     });
     const paintSplit = () => {
       const [m, a] = split(cat(cur).s[idx][3]);
@@ -220,7 +220,7 @@
         '<div class="svc" role="radiogroup" aria-label="' + esc(T('panel.services') + ': ' + c.n[li()]) + '">' +
         c.s.map((s, i) =>
           '<label><input type="radio" name="svc" value="' + i + '"' + (i === idx ? ' checked' : '') + '>' +
-          '<span class="svc__name">' + esc(s[li()]) + '</span><span class="svc__price">' + money(s[3]) + '</span>' +
+          '<span class="svc__name">' + esc(s[li()]) + '</span><span class="svc__price">' + money(split(s[3])[0]) + '<span class="svc__mkt">' + esc(T('market')) + ' ' + money(s[3]) + '</span></span>' +
           '<span class="svc__dur">' + esc(duration(s[4])) + '</span></label>').join('') +
         '</div>' +
         '<div class="mini"><div><span>70% ' + esc(T('who.mentor').toLowerCase()) + '</span><b data-m></b></div>' +

@@ -367,6 +367,9 @@ html.js button.calc__part[aria-pressed='true'], button.calc__part[aria-pressed='
   .calc__part .key { width: 26px; height: 26px; border-radius: 8px; top: 10px; right: 10px; }
   .calc__part .key svg { width: 14px; height: 14px; }
 }
+/* who pays each part, under it: the resident pays the mentor's 70, the council the apprentice's 30 */
+.calc__from { display: grid; grid-template-columns: minmax(0, 7fr) minmax(min-content, 3fr); gap: var(--seam); margin-top: -6px; font-size: var(--fs-small); font-weight: 600; color: var(--soft); }
+.calc__from span { padding-left: clamp(16px, 2vw, 26px); }
 .calc__note { font-size: var(--fs-small); color: var(--soft); max-width: 46em; }
 .points { display: grid; gap: 0; }
 .points li { padding: 18px 0; border-top: 1px solid var(--rule); display: grid; gap: 4px; }
@@ -530,7 +533,9 @@ html.js:not(.no-gl) [data-tools]:not(.no-gl) .area__stage svg { opacity: 0; }
 .svc label:hover { transform: translateX(3px); }
 .svc input { position: absolute; opacity: 0; pointer-events: none; }
 .svc__name { font-weight: 620; line-height: 1.2; font-size: .98rem; }
-.svc__price { font-weight: 720; white-space: nowrap; }
+.svc__price { display: grid; justify-items: end; font-weight: 720; white-space: nowrap; }
+/* the market value, under what the resident pays */
+.svc__mkt { font-size: .78rem; font-weight: 500; color: var(--soft); }
 .svc__dur { grid-column: 1 / -1; font-size: .82rem; color: var(--soft); }
 .svc label:has(input:checked) { background: var(--green); color: var(--paper); --soft: rgba(243, 241, 234, .72); }
 .svc label:has(input:focus-visible) { outline: 3px solid var(--orange-ink); outline-offset: 2px; }
