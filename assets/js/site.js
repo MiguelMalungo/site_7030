@@ -15,7 +15,13 @@
   // Portuguese is the markup. English and Swedish come from i18n.js, by key.
   const T = (k) => (dict[lang] && dict[lang][k] != null ? dict[lang][k] : dict.pt && dict.pt[k] != null ? dict.pt[k] : k);
   const li = () => LANGS.indexOf(lang);
-  const money = (v) => new Intl.NumberFormat(LOCALE[lang], { style: 'currency', currency: 'EUR' }).format(v);
+  // Catalogue prices are in euros. Swedish shows kronor, in whole kronor, at a fixed rate (mid-market, December 2026).
+  const SEK_PER_EUR = 11.25;
+  const sek = () => lang === 'sv';
+  const shown = (eur) => (sek() ? Math.round(eur * SEK_PER_EUR) : eur);   // a market price in the currency shown
+  const money = (v) => new Intl.NumberFormat(LOCALE[lang], sek()
+    ? { style: 'currency', currency: 'SEK', maximumFractionDigits: 0 }
+    : { style: 'currency', currency: 'EUR' }).format(v);
   const html0 = new Map(), attr0 = new Map();
   const pairs = (el) => el.dataset.i18nAttr.split(',').map((p) => p.split(':').map((s) => s.trim()));
 
@@ -59,7 +65,11 @@
     return n + ' ' + T(many ? 'dur.hn' : 'dur.h1');
   }
   // the split itself: 70% to the mentor, the rest to the apprentice
-  const split = (p) => { const m = Math.round(p * 70) / 100; return [m, Math.round((p - m) * 100) / 100]; };
+  // p is in the currency shown: cents for euros, whole kronor for SEK
+  const split = (p) => {
+    if (sek()) { const m = Math.round(p * 0.7); return [m, p - m]; }
+    const m = Math.round(p * 70) / 100; return [m, Math.round((p - m) * 100) / 100];
+  };
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 
@@ -171,9 +181,9 @@
     const a70 = calc.querySelector('[data-amt70]'), a30 = calc.querySelector('[data-amt30]'), chips = calc.querySelector('[data-chips]');
     let price = parseFloat(calc.dataset.calc) || 49.9;
     const render = () => {
-      const [m, a] = split(price);
-      out.textContent = money(price); a70.textContent = money(m); a30.textContent = money(a);
-      range.setAttribute('aria-valuetext', money(price));
+      const [m, a] = split(shown(price));
+      out.textContent = money(shown(price)); a70.textContent = money(m); a30.textContent = money(a);
+      range.setAttribute('aria-valuetext', money(shown(price)));
       if (chips) chips.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(Math.abs(parseFloat(b.dataset.price) - price) < 0.005)));
     };
     const build = () => {
@@ -204,10 +214,10 @@
       const c = cat(b.dataset.tool);
       if (!c) return;
       b.querySelector('.area__name').textContent = c.n[li()];
-      b.querySelector('.area__from').textContent = T('from') + ' ' + money(split(from(c))[0]);   // what the resident pays
+      b.querySelector('.area__from').textContent = T('from') + ' ' + money(split(shown(from(c)))[0]);   // what the resident pays
     });
     const paintSplit = () => {
-      const [m, a] = split(cat(cur).s[idx][3]);
+      const [m, a] = split(shown(cat(cur).s[idx][3]));
       panel.querySelector('[data-m]').textContent = money(m);
       panel.querySelector('[data-a]').textContent = money(a);
     };
@@ -220,7 +230,7 @@
         '<div class="svc" role="radiogroup" aria-label="' + esc(T('panel.services') + ': ' + c.n[li()]) + '">' +
         c.s.map((s, i) =>
           '<label><input type="radio" name="svc" value="' + i + '"' + (i === idx ? ' checked' : '') + '>' +
-          '<span class="svc__name">' + esc(s[li()]) + '</span><span class="svc__price">' + money(split(s[3])[0]) + '<span class="svc__mkt">' + esc(T('market')) + ' ' + money(s[3]) + '</span></span>' +
+          '<span class="svc__name">' + esc(s[li()]) + '</span><span class="svc__price">' + money(split(shown(s[3]))[0]) + '<span class="svc__mkt">' + esc(T('market')) + ' ' + money(shown(s[3])) + '</span></span>' +
           '<span class="svc__dur">' + esc(duration(s[4])) + '</span></label>').join('') +
         '</div>' +
         '<div class="mini"><div><span>70% ' + esc(T('who.mentor').toLowerCase()) + '</span><b data-m></b></div>' +

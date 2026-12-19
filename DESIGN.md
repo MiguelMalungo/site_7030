@@ -10,6 +10,8 @@ step with the code.
   pays 70% of it, which goes to the mentor; the council pays the other 30%, which is the apprentice's pay.
   The platform takes nothing per job. Catalogue prices are market prices; the site shows what the resident
   pays (`split()` in site.js) with the market price under it.
+  Swedish shows kronor: market price = euros × 11.25 (`SEK_PER_EUR` in site.js, mid-market December 2026),
+  rounded to whole kronor, and the 70/30 split is in whole kronor too.
 - **Audiences:** councils and parishes (`index.html`), residents who need a repair (`login.html`),
   mentors and apprentices who want to join (`acesso.html`).
 - **Job:** councils book a demonstration; residents pick a service; mentors and apprentices sign up.
